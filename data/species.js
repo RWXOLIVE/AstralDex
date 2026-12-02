@@ -10675,7 +10675,8 @@ exports.BattlePokedex = {
         "heightm": 0.6,
         "weightkg": 105.0,
         "evos": [
-            "Snorlax"
+            "Snorlax",
+            "Mosslax"
         ],
         "tier": "obtainable"
     },
@@ -10761,7 +10762,11 @@ exports.BattlePokedex = {
         "weightkg": 460.0,
         "baseSpecies": "Snorlax",
         "forme": "Mosslax",
-        "tier": "unobtainable"
+        "prevo": "Munchlax",
+        "evoItem": "Leaf Stone",
+        "evoType": "useItem",
+        "evoCondition": "",
+        "tier": "obtainable"
     },
     "articuno": {
         "num": 144,

@@ -12,6 +12,12 @@
 (function (exports, $) {
 	'use strict';
 
+	function pokemonFormeTagStart(pokemon) {
+		var name = pokemon.name || '';
+		var suffix = pokemon.forme ? '-' + pokemon.forme : '';
+		return suffix && name.slice(-suffix.length) === suffix ? name.length - suffix.length : 0;
+	}
+
 	function Search(elem, viewport) {
 		this.$el = $(elem);
 		this.el = this.$el[0];
@@ -313,7 +319,7 @@
 
 		// name
 		var name = pokemon.name;
-		var tagStart = (pokemon.forme ? name.length - pokemon.forme.length - 1 : 0);
+		var tagStart = pokemonFormeTagStart(pokemon);
 		if (tagStart) name = name.substr(0, tagStart);
 		if (matchLength) {
 			name = name.substr(0, matchStart) + '<b>' + name.substr(matchStart, matchLength) + '</b>' + name.substr(matchStart + matchLength);
@@ -418,7 +424,7 @@
 
 		// name
 		var name = pokemon.name;
-		var tagStart = (pokemon.forme ? name.length - pokemon.forme.length - 1 : 0);
+		var tagStart = pokemonFormeTagStart(pokemon);
 		if (tagStart) name = name.substr(0, tagStart) + '<small>' + pokemon.name.substr(tagStart) + '</small>';
 		buf += '<span class="col shortpokemonnamecol">' + name + '</span> ';
 
@@ -507,7 +513,7 @@
 
 		// name
 		var name = pokemon.name;
-		var tagStart = (pokemon.forme ? name.length - pokemon.forme.length - 1 : 0);
+		var tagStart = pokemonFormeTagStart(pokemon);
 		if (tagStart) name = name.substr(0, tagStart) + '<small>' + pokemon.name.substr(tagStart) + '</small>';
 		buf += '<span class="col shortpokemonnamecol">' + name + '</span> ';
 
