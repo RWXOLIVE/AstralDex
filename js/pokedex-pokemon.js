@@ -37,6 +37,12 @@ function pokemonPanelCatchPercentage(catchRate) {
   return Math.min(100, (catchRate / 765) * 100);
 }
 
+function pokemonPanelSpriteURL(pokemon, directory) {
+  var customId = window.astralCustomFormSpriteId && window.astralCustomFormSpriteId(pokemon);
+  if (customId) return "/sprites/" + directory + "/" + customId + ".png";
+  return Dex.resourcePrefix + "sprites/" + directory + "/" + pokemon.spriteid + ".png";
+}
+
 
 var PokedexPokemonPanel = PokedexResultPanel.extend({
   initialize: function (id) {
@@ -68,7 +74,7 @@ var PokedexPokemonPanel = PokedexResultPanel.extend({
       '<a href="/" class="pfx-backbutton" data-target="back"><i class="fa fa-chevron-left"></i> Pok&eacute;dex</a>';
 
     buf += "<h1>";
-    if (pokemon.forme) {
+    if (pokemon.forme && pokemon.name.indexOf(pokemon.baseSpecies + "-") === 0) {
       buf +=
         '<a href="/pokemon/' +
         id +
@@ -99,10 +105,7 @@ var PokedexPokemonPanel = PokedexResultPanel.extend({
 
     buf +=
       '<img src="' +
-      Dex.resourcePrefix +
-      "sprites/gen5/" +
-      pokemon.spriteid +
-      ".png" +
+      pokemonPanelSpriteURL(pokemon, "gen5") +
       '" alt="" width="96" height="96" class="sprite" />';
 
     buf += '<dl class="typeentry">';
@@ -907,6 +910,24 @@ var PokedexPokemonPanel = PokedexResultPanel.extend({
     // flavor
     buf += '<li class="resultheader"><h3>Flavor</h3></li>';
     buf += "<li><dl><dt>Color:</dt><dd>" + pokemon.color + "</dd></dl></li>";
+
+    if (window.astralCustomFormSpriteId && window.astralCustomFormSpriteId(pokemon)) {
+      buf += '<li class="resultheader"><h3>Astral Emerald sprites</h3></li>';
+      buf += '<li class="content"><table class="sprites"><tr><td><img width="96" height="96" src="' +
+        pokemonPanelSpriteURL(pokemon, "gen5") + '" alt="Normal front sprite" /></td>';
+      buf += '<td><img width="96" height="96" src="' +
+        pokemonPanelSpriteURL(pokemon, "gen5-shiny") + '" alt="Shiny front sprite" /></td></tr>';
+      buf += '<tr><td><img width="96" height="96" src="' +
+        pokemonPanelSpriteURL(pokemon, "gen5-back") + '" alt="Normal back sprite" /></td>';
+      buf += '<td><img width="96" height="96" src="' +
+        pokemonPanelSpriteURL(pokemon, "gen5-back-shiny") + '" alt="Shiny back sprite" /></td></tr></table></li>';
+      var cryId = toID(pokemon.baseSpecies);
+      buf += '<li class="resultheader"><h3>Cry</h3></li>';
+      buf += '<li class="content"><audio src="' + Dex.resourcePrefix +
+        'audio/cries/' + cryId + '.mp3" controls="controls"></audio></li>';
+      this.$(".utilichart").html(buf);
+      return;
+    }
 
     // animated gen 6
     if (

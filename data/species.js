@@ -10712,11 +10712,56 @@ exports.BattlePokedex = {
         "name": "Snorlax",
         "heightm": 2.1,
         "weightkg": 460.0,
+        "formeOrder": [
+            "Snorlax",
+            "Mosslax"
+        ],
+        "otherFormes": [
+            "Mosslax"
+        ],
         "prevo": "Munchlax",
         "evoLevel": 45,
         "evoType": "level",
         "evoCondition": "",
         "tier": "obtainable"
+    },
+    "mosslax": {
+        "num": 143,
+        "baseStats": {
+            "hp": 160,
+            "atk": 110,
+            "def": 65,
+            "spe": 30,
+            "spa": 65,
+            "spd": 110
+        },
+        "types": [
+            "Normal",
+            "Grass"
+        ],
+        "evYields": {},
+        "items": {},
+        "eggGroups": [
+            "Monster"
+        ],
+        "catchRate": 25,
+        "expYield": 189,
+        "genderRatio": {
+            "M": 0.875,
+            "F": 0.125
+        },
+        "abilities": {
+            "0": "Immunity",
+            "1": "Thick Fat",
+            "H": "Gluttony"
+        },
+        "color": "Green",
+        "name": "Mosslax",
+        "heightm": 2.1,
+        "weightkg": 460.0,
+        "baseSpecies": "Snorlax",
+        "forme": "Mosslax",
+        "tier": "unobtainable"
     },
     "articuno": {
         "num": 144,
@@ -26898,21 +26943,24 @@ exports.BattlePokedex = {
             "Rotom-Wash",
             "Rotom-Frost",
             "Rotom-Fan",
-            "Rotom-Mow"
+            "Rotom-Mow",
+            "Rotom-Stereo"
         ],
         "otherFormes": [
             "Rotom-Heat",
             "Rotom-Wash",
             "Rotom-Frost",
             "Rotom-Fan",
-            "Rotom-Mow"
+            "Rotom-Mow",
+            "Rotom-Stereo"
         ],
         "evos": [
             "Rotom-Heat",
             "Rotom-Wash",
             "Rotom-Frost",
             "Rotom-Fan",
-            "Rotom-Mow"
+            "Rotom-Mow",
+            "Rotom-Stereo"
         ],
         "tier": "obtainable",
         "baseStatsDelta": {
@@ -27104,6 +27152,43 @@ exports.BattlePokedex = {
         "weightkg": 0.3,
         "baseSpecies": "Rotom",
         "forme": "Mow",
+        "prevo": "Rotom",
+        "evoLevel": 62,
+        "evoType": "level",
+        "evoCondition": "",
+        "tier": "obtainable"
+    },
+    "rotomstereo": {
+        "num": 479,
+        "baseStats": {
+            "hp": 50,
+            "atk": 65,
+            "def": 107,
+            "spe": 86,
+            "spa": 105,
+            "spd": 107
+        },
+        "types": [
+            "Electric",
+            "Normal"
+        ],
+        "evYields": {},
+        "items": {},
+        "eggGroups": [
+            "Amorphous"
+        ],
+        "catchRate": 45,
+        "expYield": 182,
+        "gender": "N",
+        "abilities": {
+            "0": "Levitate"
+        },
+        "color": "Red",
+        "name": "Rotom-Stereo",
+        "heightm": 0.3,
+        "weightkg": 0.3,
+        "baseSpecies": "Rotom",
+        "forme": "Stereo",
         "prevo": "Rotom",
         "evoLevel": 62,
         "evoType": "level",

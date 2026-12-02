@@ -37031,6 +37031,265 @@ exports.BattleLearnsets = {
             ]
         }
     },
+    "mosslax": {
+        "learnset": {
+            "ingrain": [
+                "L1"
+            ],
+            "uproar": [
+                "L1"
+            ],
+            "superpower": [
+                "L1",
+                "T"
+            ],
+            "steelroller": [
+                "L1"
+            ],
+            "darkestlariat": [
+                "L5"
+            ],
+            "lick": [
+                "L8"
+            ],
+            "rest": [
+                "L13"
+            ],
+            "snore": [
+                "L16"
+            ],
+            "sleeptalk": [
+                "L21"
+            ],
+            "leechseed": [
+                "L21",
+                "M"
+            ],
+            "seismictoss": [
+                "L26"
+            ],
+            "bodyslam": [
+                "L32"
+            ],
+            "rollout": [
+                "L36"
+            ],
+            "megakick": [
+                "L40"
+            ],
+            "heavyslam": [
+                "L43",
+                "M"
+            ],
+            "heatcrash": [
+                "L43"
+            ],
+            "seedbomb": [
+                "L46",
+                "T"
+            ],
+            "hammerarm": [
+                "L46"
+            ],
+            "synthesis": [
+                "L53"
+            ],
+            "highhorsepower": [
+                "L53",
+                "M"
+            ],
+            "return": [
+                "L58",
+                "M"
+            ],
+            "chipaway": [
+                "L66"
+            ],
+            "woodhammer": [
+                "L70"
+            ],
+            "knockoff": [
+                "L76"
+            ],
+            "stuffcheeks": [
+                "L83"
+            ],
+            "belch": [
+                "L83"
+            ],
+            "doubleedge": [
+                "L86"
+            ],
+            "icebeam": [
+                "M"
+            ],
+            "hyperbeam": [
+                "M"
+            ],
+            "gigaimpact": [
+                "M"
+            ],
+            "gigadrain": [
+                "M"
+            ],
+            "thunderbolt": [
+                "M"
+            ],
+            "earthquake": [
+                "M"
+            ],
+            "psychic": [
+                "M"
+            ],
+            "shadowball": [
+                "M"
+            ],
+            "grassknot": [
+                "M"
+            ],
+            "shockwave": [
+                "M"
+            ],
+            "flamethrower": [
+                "M"
+            ],
+            "rocktomb": [
+                "M"
+            ],
+            "swagger": [
+                "M"
+            ],
+            "facade": [
+                "M"
+            ],
+            "secretpower": [
+                "M"
+            ],
+            "snatch": [
+                "M"
+            ],
+            "smackdown": [
+                "M"
+            ],
+            "curse": [
+                "M"
+            ],
+            "attract": [
+                "M"
+            ],
+            "whirlpool": [
+                "M"
+            ],
+            "hypervoice": [
+                "M"
+            ],
+            "focuspunch": [
+                "M"
+            ],
+            "selfdestruct": [
+                "M"
+            ],
+            "rockclimb": [
+                "M"
+            ],
+            "solarbeam": [
+                "M"
+            ],
+            "frustration": [
+                "M"
+            ],
+            "thunder": [
+                "M"
+            ],
+            "hydropump": [
+                "M"
+            ],
+            "fireblast": [
+                "M"
+            ],
+            "blizzard": [
+                "M"
+            ],
+            "bodypress": [
+                "M"
+            ],
+            "aquafangs": [
+                "M"
+            ],
+            "surf": [
+                "M"
+            ],
+            "strength": [
+                "M"
+            ],
+            "rocksmash": [
+                "M"
+            ],
+            "hiddenpower": [
+                "T"
+            ],
+            "naturalgift": [
+                "T"
+            ],
+            "bulldoze": [
+                "T"
+            ],
+            "brickbreak": [
+                "T"
+            ],
+            "chillingwater": [
+                "T"
+            ],
+            "covet": [
+                "T"
+            ],
+            "crunch": [
+                "T"
+            ],
+            "dig": [
+                "T"
+            ],
+            "firepunch": [
+                "T"
+            ],
+            "helpinghand": [
+                "T"
+            ],
+            "icepunch": [
+                "T"
+            ],
+            "ironhead": [
+                "T"
+            ],
+            "megapunch": [
+                "T"
+            ],
+            "metronome": [
+                "T"
+            ],
+            "rockslide": [
+                "T"
+            ],
+            "stompingtantrum": [
+                "T"
+            ],
+            "takedown": [
+                "T"
+            ],
+            "terrainpulse": [
+                "T"
+            ],
+            "thunderpunch": [
+                "T"
+            ],
+            "trailblaze": [
+                "T"
+            ],
+            "zenheadbutt": [
+                "T"
+            ]
+        }
+    },
     "articuno": {
         "learnset": {
             "bravebird": [
@@ -95011,6 +95270,141 @@ exports.BattleLearnsets = {
                 "M"
             ],
             "hypervoice": [
+                "M"
+            ],
+            "foulplay": [
+                "M"
+            ],
+            "swift": [
+                "M"
+            ],
+            "frustration": [
+                "M"
+            ],
+            "thunder": [
+                "M"
+            ],
+            "flash": [
+                "M"
+            ],
+            "hiddenpower": [
+                "T"
+            ],
+            "naturalgift": [
+                "T"
+            ],
+            "darkpulse": [
+                "T"
+            ],
+            "dreameater": [
+                "T"
+            ],
+            "helpinghand": [
+                "T"
+            ],
+            "paraboliccharge": [
+                "T"
+            ],
+            "signalbeam": [
+                "T"
+            ],
+            "thief": [
+                "T"
+            ]
+        }
+    },
+    "rotomstereo": {
+        "learnset": {
+            "astonish": [
+                "L1"
+            ],
+            "uproar": [
+                "L1"
+            ],
+            "thundershock": [
+                "L5"
+            ],
+            "confuseray": [
+                "L16"
+            ],
+            "echoedvoice": [
+                "L16"
+            ],
+            "shockwave": [
+                "L23",
+                "M"
+            ],
+            "ominouswind": [
+                "L27",
+                "T"
+            ],
+            "discharge": [
+                "L33",
+                "T"
+            ],
+            "hex": [
+                "L38",
+                "T"
+            ],
+            "electroball": [
+                "L44"
+            ],
+            "eerieimpulse": [
+                "L51"
+            ],
+            "hypervoice": [
+                "L57",
+                "M"
+            ],
+            "memento": [
+                "L63"
+            ],
+            "boomburst": [
+                "L68"
+            ],
+            "voltswitch": [
+                "L81"
+            ],
+            "hyperbeam": [
+                "M"
+            ],
+            "willowisp": [
+                "M"
+            ],
+            "defog": [
+                "M"
+            ],
+            "thunderbolt": [
+                "M"
+            ],
+            "return": [
+                "M"
+            ],
+            "shadowball": [
+                "M"
+            ],
+            "swagger": [
+                "M"
+            ],
+            "facade": [
+                "M"
+            ],
+            "secretpower": [
+                "M"
+            ],
+            "snatch": [
+                "M"
+            ],
+            "electroweb": [
+                "M"
+            ],
+            "nightshade": [
+                "M"
+            ],
+            "curse": [
+                "M"
+            ],
+            "thunderwave": [
                 "M"
             ],
             "foulplay": [
