@@ -667,7 +667,7 @@ exports.BattleMovedex = {
             "contact": 1
         },
         "name": "Fury Attack",
-        "basePower": 18,
+        "basePower": 30,
         "type": "Normal",
         "accuracy": 100,
         "pp": 20,
@@ -677,7 +677,7 @@ exports.BattleMovedex = {
         "desc": "Hits two to five times. Has a 35% chance to hit two or three times and a 15% chance to hit four or five times. If one of the hits breaks the target's substitute, it will take damage for the remaining hits. If the user has the Skill Link Ability, this move will always hit five times.",
         "shortDesc": "Hits 2-5 times in one turn.",
         "moveDelta": {
-            "basePower": 3,
+            "basePower": 15,
             "accuracy": 15
         }
     },
@@ -2526,7 +2526,7 @@ exports.BattleMovedex = {
             "pulse": 1
         },
         "name": "Spike Cannon",
-        "basePower": 20,
+        "basePower": 25,
         "type": "Poison",
         "accuracy": 100,
         "pp": 15,
@@ -2536,6 +2536,7 @@ exports.BattleMovedex = {
         "desc": "Hits two to five times. Has a 35% chance to hit two or three times and a 15% chance to hit four or five times. If one of the hits breaks the target's substitute, it will take damage for the remaining hits. If the user has the Skill Link Ability, this move will always hit five times.",
         "shortDesc": "Hits 2-5 times in one turn.",
         "moveDelta": {
+            "basePower": 5,
             "type": {
                 "from": "Normal",
                 "to": "Poison"
@@ -2968,7 +2969,7 @@ exports.BattleMovedex = {
             "contact": 1
         },
         "name": "Fury Swipes",
-        "basePower": 18,
+        "basePower": 25,
         "type": "Normal",
         "accuracy": 100,
         "pp": 15,
@@ -2978,6 +2979,7 @@ exports.BattleMovedex = {
         "desc": "Hits two to five times. Has a 35% chance to hit two or three times and a 15% chance to hit four or five times. If one of the hits breaks the target's substitute, it will take damage for the remaining hits. If the user has the Skill Link Ability, this move will always hit five times.",
         "shortDesc": "Hits 2-5 times in one turn.",
         "moveDelta": {
+            "basePower": 7,
             "accuracy": 20
         }
     },
@@ -5518,7 +5520,7 @@ exports.BattleMovedex = {
             "contact": 1
         },
         "name": "Arm Thrust",
-        "basePower": 20,
+        "basePower": 25,
         "type": "Fighting",
         "accuracy": 100,
         "pp": 20,
@@ -5528,7 +5530,7 @@ exports.BattleMovedex = {
         "desc": "Hits two to five times. Has a 35% chance to hit two or three times and a 15% chance to hit four or five times. If one of the hits breaks the target's substitute, it will take damage for the remaining hits. If the user has the Skill Link Ability, this move will always hit five times.",
         "shortDesc": "Hits 2-5 times in one turn.",
         "moveDelta": {
-            "basePower": 5
+            "basePower": 10
         }
     },
     "camouflage": {

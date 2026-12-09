@@ -283,7 +283,7 @@ var PokedexPokemonPanel = PokedexResultPanel.extend({
         buf += "<td>";
         for (var i = 0; i < stages[s].length; i++) {
           template = Dex.species.get(stages[s][i]);
-          var name = template.forme
+          var name = template.forme && template.name.indexOf(template.baseSpecies + "-") === 0
             ? template.baseSpecies + "<small>-" + template.forme + "</small>"
             : template.name;
           name =

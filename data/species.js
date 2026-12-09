@@ -10806,7 +10806,7 @@ exports.BattlePokedex = {
         "otherFormes": [
             "Articuno-Galar"
         ],
-        "tier": "unobtainable"
+        "tier": "obtainable"
     },
     "articunogalar": {
         "num": 144,
@@ -10880,7 +10880,7 @@ exports.BattlePokedex = {
         "otherFormes": [
             "Zapdos-Galar"
         ],
-        "tier": "unobtainable"
+        "tier": "obtainable"
     },
     "zapdosgalar": {
         "num": 145,
@@ -10953,7 +10953,7 @@ exports.BattlePokedex = {
         "otherFormes": [
             "Moltres-Galar"
         ],
-        "tier": "unobtainable"
+        "tier": "obtainable"
     },
     "moltresgalar": {
         "num": 146,
@@ -23312,7 +23312,7 @@ exports.BattlePokedex = {
         "otherFormes": [
             "Latias-Mega"
         ],
-        "tier": "unobtainable"
+        "tier": "obtainable"
     },
     "latiasmega": {
         "num": 380,
@@ -23348,7 +23348,7 @@ exports.BattlePokedex = {
         "weightkg": 52.0,
         "baseSpecies": "Latias",
         "forme": "Mega",
-        "tier": "unobtainable"
+        "tier": "obtainable"
     },
     "latios": {
         "num": 381,
@@ -23389,7 +23389,7 @@ exports.BattlePokedex = {
         "otherFormes": [
             "Latios-Mega"
         ],
-        "tier": "unobtainable"
+        "tier": "obtainable"
     },
     "latiosmega": {
         "num": 381,
@@ -23425,7 +23425,7 @@ exports.BattlePokedex = {
         "weightkg": 70.0,
         "baseSpecies": "Latios",
         "forme": "Mega",
-        "tier": "unobtainable"
+        "tier": "obtainable"
     },
     "kyogre": {
         "num": 382,
@@ -27229,7 +27229,7 @@ exports.BattlePokedex = {
         "name": "Uxie",
         "heightm": 0.3,
         "weightkg": 0.3,
-        "tier": "unobtainable"
+        "tier": "obtainable"
     },
     "mesprit": {
         "num": 481,
@@ -27260,7 +27260,7 @@ exports.BattlePokedex = {
         "name": "Mesprit",
         "heightm": 0.3,
         "weightkg": 0.3,
-        "tier": "unobtainable"
+        "tier": "obtainable"
     },
     "azelf": {
         "num": 482,
@@ -27291,7 +27291,7 @@ exports.BattlePokedex = {
         "name": "Azelf",
         "heightm": 0.3,
         "weightkg": 0.3,
-        "tier": "unobtainable"
+        "tier": "obtainable"
     },
     "dialga": {
         "num": 483,
@@ -27663,7 +27663,7 @@ exports.BattlePokedex = {
         "name": "Cresselia",
         "heightm": 1.5,
         "weightkg": 85.6,
-        "tier": "unobtainable"
+        "tier": "obtainable"
     },
     "phione": {
         "num": 489,
@@ -27772,7 +27772,7 @@ exports.BattlePokedex = {
         "otherFormes": [
             "Darkrai-Mega"
         ],
-        "tier": "unobtainable"
+        "tier": "obtainable"
     },
     "darkraimega": {
         "num": 491,
@@ -27805,7 +27805,7 @@ exports.BattlePokedex = {
         "weightkg": 240.0,
         "baseSpecies": "Darkrai",
         "forme": "Mega",
-        "tier": "unobtainable"
+        "tier": "obtainable"
     },
     "shaymin": {
         "num": 492,
@@ -28814,7 +28814,7 @@ exports.BattlePokedex = {
             "atk": 153,
             "def": 90,
             "spe": 75,
-            "spa": 94,
+            "spa": 97,
             "spd": 110
         },
         "types": [
@@ -28845,8 +28845,8 @@ exports.BattlePokedex = {
         "baseStatsDelta": {
             "atk": 5,
             "def": 15,
-            "spa": -16,
-            "total": 4
+            "spa": -13,
+            "total": 7
         }
     },
     "oshawott": {
@@ -35520,7 +35520,7 @@ exports.BattlePokedex = {
         "name": "Cobalion",
         "heightm": 2.1,
         "weightkg": 250.0,
-        "tier": "unobtainable"
+        "tier": "obtainable"
     },
     "terrakion": {
         "num": 639,
@@ -35552,7 +35552,7 @@ exports.BattlePokedex = {
         "name": "Terrakion",
         "heightm": 1.9,
         "weightkg": 260.0,
-        "tier": "unobtainable"
+        "tier": "obtainable"
     },
     "virizion": {
         "num": 640,
@@ -35583,7 +35583,7 @@ exports.BattlePokedex = {
         "name": "Virizion",
         "heightm": 2.0,
         "weightkg": 200.0,
-        "tier": "unobtainable"
+        "tier": "obtainable"
     },
     "tornadus": {
         "num": 641,
@@ -35625,7 +35625,7 @@ exports.BattlePokedex = {
         "otherFormes": [
             "Tornadus-Therian"
         ],
-        "tier": "unobtainable"
+        "tier": "obtainable"
     },
     "tornadustherian": {
         "num": 641,
@@ -35660,7 +35660,7 @@ exports.BattlePokedex = {
         "weightkg": 63.0,
         "baseSpecies": "Tornadus",
         "forme": "Therian",
-        "tier": "unobtainable"
+        "tier": "obtainable"
     },
     "thundurus": {
         "num": 642,
@@ -35703,7 +35703,7 @@ exports.BattlePokedex = {
         "otherFormes": [
             "Thundurus-Therian"
         ],
-        "tier": "unobtainable"
+        "tier": "obtainable"
     },
     "thundurustherian": {
         "num": 642,
@@ -35740,7 +35740,7 @@ exports.BattlePokedex = {
         "weightkg": 61.0,
         "baseSpecies": "Thundurus",
         "forme": "Therian",
-        "tier": "unobtainable"
+        "tier": "obtainable"
     },
     "reshiram": {
         "num": 643,
@@ -35847,7 +35847,7 @@ exports.BattlePokedex = {
         "otherFormes": [
             "Landorus-Therian"
         ],
-        "tier": "unobtainable"
+        "tier": "obtainable"
     },
     "landorustherian": {
         "num": 645,
@@ -35883,7 +35883,7 @@ exports.BattlePokedex = {
         "weightkg": 68.0,
         "baseSpecies": "Landorus",
         "forme": "Therian",
-        "tier": "unobtainable"
+        "tier": "obtainable"
     },
     "kyurem": {
         "num": 646,
@@ -36032,7 +36032,7 @@ exports.BattlePokedex = {
         "otherFormes": [
             "Keldeo-Resolute"
         ],
-        "tier": "unobtainable"
+        "tier": "obtainable"
     },
     "keldeoresolute": {
         "num": 647,
@@ -45190,7 +45190,7 @@ exports.BattlePokedex = {
         "name": "Tapu Koko",
         "heightm": 1.8,
         "weightkg": 20.5,
-        "tier": "unobtainable"
+        "tier": "obtainable"
     },
     "tapulele": {
         "num": 786,
@@ -45222,7 +45222,7 @@ exports.BattlePokedex = {
         "name": "Tapu Lele",
         "heightm": 1.2,
         "weightkg": 18.6,
-        "tier": "unobtainable"
+        "tier": "obtainable"
     },
     "tapubulu": {
         "num": 787,
@@ -45254,7 +45254,7 @@ exports.BattlePokedex = {
         "name": "Tapu Bulu",
         "heightm": 1.9,
         "weightkg": 45.5,
-        "tier": "unobtainable"
+        "tier": "obtainable"
     },
     "tapufini": {
         "num": 788,
@@ -45286,7 +45286,7 @@ exports.BattlePokedex = {
         "name": "Tapu Fini",
         "heightm": 1.3,
         "weightkg": 21.2,
-        "tier": "unobtainable"
+        "tier": "obtainable"
     },
     "cosmog": {
         "num": 789,
@@ -46141,7 +46141,8 @@ exports.BattlePokedex = {
         "expYield": 300,
         "gender": "N",
         "abilities": {
-            "0": "Volt Absorb"
+            "0": "Inner Focus",
+            "H": "Volt Absorb"
         },
         "color": "Yellow",
         "name": "Zeraora",
@@ -46155,7 +46156,7 @@ exports.BattlePokedex = {
         "otherFormes": [
             "Zeraora-Mega"
         ],
-        "tier": "unobtainable"
+        "tier": "obtainable"
     },
     "zeraoramega": {
         "num": 807,
@@ -46188,7 +46189,7 @@ exports.BattlePokedex = {
         "perfectIVCount": 3,
         "baseSpecies": "Zeraora",
         "forme": "Mega",
-        "tier": "unobtainable"
+        "tier": "obtainable"
     },
     "meltan": {
         "num": 808,
@@ -50477,7 +50478,7 @@ exports.BattlePokedex = {
         "otherFormes": [
             "Enamorus-Therian"
         ],
-        "tier": "unobtainable"
+        "tier": "obtainable"
     },
     "enamorustherian": {
         "num": 905,
@@ -50513,7 +50514,7 @@ exports.BattlePokedex = {
         "weightkg": 48.0,
         "baseSpecies": "Enamorus",
         "forme": "Therian",
-        "tier": "unobtainable"
+        "tier": "obtainable"
     },
     "sprigatito": {
         "num": 906,
@@ -55114,7 +55115,7 @@ exports.BattlePokedex = {
         "name": "Okidogi",
         "heightm": 1.8,
         "weightkg": 92.0,
-        "tier": "unobtainable"
+        "tier": "obtainable"
     },
     "munkidori": {
         "num": 1015,
@@ -55149,7 +55150,7 @@ exports.BattlePokedex = {
         "name": "Munkidori",
         "heightm": 1.0,
         "weightkg": 12.2,
-        "tier": "unobtainable"
+        "tier": "obtainable"
     },
     "fezandipiti": {
         "num": 1016,
@@ -55184,7 +55185,7 @@ exports.BattlePokedex = {
         "name": "Fezandipiti",
         "heightm": 1.4,
         "weightkg": 30.1,
-        "tier": "unobtainable"
+        "tier": "obtainable"
     },
     "ogerpon": {
         "num": 1017,

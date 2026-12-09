@@ -159798,6 +159798,55 @@ exports.BattleLearnsets = {
     },
     "zeraora": {
         "learnset": {
+            "coaching": [
+                "L1"
+            ],
+            "fakeout": [
+                "L1"
+            ],
+            "scratch": [
+                "L1"
+            ],
+            "spark": [
+                "L1"
+            ],
+            "snarl": [
+                "L19"
+            ],
+            "slash": [
+                "L33"
+            ],
+            "zingzap": [
+                "L36"
+            ],
+            "acrobatics": [
+                "L50"
+            ],
+            "playrough": [
+                "L60",
+                "M"
+            ],
+            "throatchop": [
+                "L70"
+            ],
+            "knockoff": [
+                "L80"
+            ],
+            "wildcharge": [
+                "L85"
+            ],
+            "closecombat": [
+                "L90"
+            ],
+            "blazekick": [
+                "L95"
+            ],
+            "fling": [
+                "L99"
+            ],
+            "plasmafists": [
+                "L100"
+            ],
             "drainpunch": [
                 "M"
             ],
@@ -159847,9 +159896,6 @@ exports.BattleLearnsets = {
                 "M"
             ],
             "thunder": [
-                "M"
-            ],
-            "playrough": [
                 "M"
             ],
             "hiddenpower": [
@@ -159895,6 +159941,55 @@ exports.BattleLearnsets = {
     },
     "zeraoramega": {
         "learnset": {
+            "coaching": [
+                "L1"
+            ],
+            "fakeout": [
+                "L1"
+            ],
+            "scratch": [
+                "L1"
+            ],
+            "spark": [
+                "L1"
+            ],
+            "snarl": [
+                "L19"
+            ],
+            "slash": [
+                "L33"
+            ],
+            "zingzap": [
+                "L36"
+            ],
+            "acrobatics": [
+                "L50"
+            ],
+            "playrough": [
+                "L60",
+                "M"
+            ],
+            "throatchop": [
+                "L70"
+            ],
+            "knockoff": [
+                "L80"
+            ],
+            "wildcharge": [
+                "L85"
+            ],
+            "closecombat": [
+                "L90"
+            ],
+            "blazekick": [
+                "L95"
+            ],
+            "fling": [
+                "L99"
+            ],
+            "plasmafists": [
+                "L100"
+            ],
             "drainpunch": [
                 "M"
             ],
@@ -159944,9 +160039,6 @@ exports.BattleLearnsets = {
                 "M"
             ],
             "thunder": [
-                "M"
-            ],
-            "playrough": [
                 "M"
             ],
             "hiddenpower": [
@@ -175217,6 +175309,9 @@ exports.BattleLearnsets = {
                 "L1"
             ],
             "retaliate": [
+                "L1"
+            ],
+            "tickle": [
                 "L1"
             ],
             "lick": [
