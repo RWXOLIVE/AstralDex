@@ -26,7 +26,7 @@
     ludicolopurple: "ludicolo-purple",
     gholdengosilver: "gholdengo-silver",
     gholdengobronze: "gholdengo-bronze",
-    gholdengooxidized: "gholdengo-ox",
+    gholdengooxidized: "gholdengo-oxidized",
   };
 
   window.astralCustomFormSpriteId = function (pokemon) {
