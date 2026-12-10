@@ -46146,7 +46146,6 @@ exports.BattlePokedex = {
         "name": "Zeraora",
         "heightm": 1.5,
         "weightkg": 44.5,
-        "perfectIVCount": 3,
         "formeOrder": [
             "Zeraora",
             "Zeraora-Mega"
