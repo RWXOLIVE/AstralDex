@@ -246,6 +246,20 @@ var PokedexPokemonPanel = PokedexResultPanel.extend({
     buf += "</table></dd>";
 
     buf += "<dt>Evolution:</dt> <dd>";
+    var hasFlowerColor = ["Flabébé", "Floette", "Florges"].indexOf(pokemon.baseSpecies) >= 0;
+    var getEvolutionStageTemplate = function (speciesName) {
+      var stageTemplate = Dex.species.get(speciesName);
+      if (hasFlowerColor && pokemon.forme && stageTemplate.cosmeticFormes) {
+        var targetFormeId = toID(stageTemplate.name + "-" + pokemon.forme);
+        for (var ci = 0; ci < stageTemplate.cosmeticFormes.length; ci++) {
+          var cosmeticForme = stageTemplate.cosmeticFormes[ci];
+          if (toID(cosmeticForme) === targetFormeId) {
+            return Dex.species.get(cosmeticForme);
+          }
+        }
+      }
+      return stageTemplate;
+    };
     var template = pokemon;
     while (template.prevo) template = Dex.species.get(template.prevo);
     if (template.evos) {
@@ -282,7 +296,7 @@ var PokedexPokemonPanel = PokedexResultPanel.extend({
 
         buf += "<td>";
         for (var i = 0; i < stages[s].length; i++) {
-          template = Dex.species.get(stages[s][i]);
+          template = getEvolutionStageTemplate(stages[s][i]);
           var name = template.forme && template.name.indexOf(template.baseSpecies + "-") === 0
             ? template.baseSpecies + "<small>-" + template.forme + "</small>"
             : template.name;
@@ -308,7 +322,7 @@ var PokedexPokemonPanel = PokedexResultPanel.extend({
       if (pokemon.prevo) {
         buf +=
           "<div><small>Evolves from " +
-          Dex.species.get(pokemon.prevo).name +
+          getEvolutionStageTemplate(pokemon.prevo).name +
           " (" +
           this.getEvoMethod(pokemon) +
           ")</small></div>";

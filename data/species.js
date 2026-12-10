@@ -17365,7 +17365,7 @@ exports.BattlePokedex = {
         "evos": [
             "Lombre-Dark-Green"
         ],
-        "tier": "unobtainable"
+        "tier": "obtainable"
     },
     "lombredarkgreen": {
         "num": 271,
@@ -17411,7 +17411,7 @@ exports.BattlePokedex = {
         "evos": [
             "Ludicolo-Dark-Green"
         ],
-        "tier": "unobtainable"
+        "tier": "obtainable"
     },
     "ludicolodarkgreen": {
         "num": 272,
@@ -17454,7 +17454,7 @@ exports.BattlePokedex = {
         "evoItem": "Water Stone",
         "evoType": "useItem",
         "evoCondition": "",
-        "tier": "unobtainable"
+        "tier": "obtainable"
     },
     "lotadpurple": {
         "num": 270,
@@ -17496,7 +17496,7 @@ exports.BattlePokedex = {
         "evos": [
             "Lombre-Purple"
         ],
-        "tier": "unobtainable"
+        "tier": "obtainable"
     },
     "lombrepurple": {
         "num": 271,
@@ -17542,7 +17542,7 @@ exports.BattlePokedex = {
         "evos": [
             "Ludicolo-Purple"
         ],
-        "tier": "unobtainable"
+        "tier": "obtainable"
     },
     "ludicolopurple": {
         "num": 272,
@@ -17585,7 +17585,7 @@ exports.BattlePokedex = {
         "evoItem": "Water Stone",
         "evoType": "useItem",
         "evoCondition": "",
-        "tier": "unobtainable"
+        "tier": "obtainable"
     },
     "lotadbrown": {
         "num": 270,
@@ -17627,7 +17627,7 @@ exports.BattlePokedex = {
         "evos": [
             "Lombre-Brown"
         ],
-        "tier": "unobtainable"
+        "tier": "obtainable"
     },
     "lombrebrown": {
         "num": 271,
@@ -17673,7 +17673,7 @@ exports.BattlePokedex = {
         "evos": [
             "Ludicolo-Brown"
         ],
-        "tier": "unobtainable"
+        "tier": "obtainable"
     },
     "ludicolobrown": {
         "num": 272,
@@ -17716,7 +17716,7 @@ exports.BattlePokedex = {
         "evoItem": "Water Stone",
         "evoType": "useItem",
         "evoCondition": "",
-        "tier": "unobtainable"
+        "tier": "obtainable"
     },
     "seedot": {
         "num": 273,
@@ -54633,7 +54633,7 @@ exports.BattlePokedex = {
         "weightkg": 30.0,
         "baseSpecies": "Gholdengo",
         "forme": "Silver",
-        "tier": "unobtainable"
+        "tier": "obtainable"
     },
     "gholdengobronze": {
         "num": 1000,
@@ -54666,7 +54666,7 @@ exports.BattlePokedex = {
         "weightkg": 30.0,
         "baseSpecies": "Gholdengo",
         "forme": "Bronze",
-        "tier": "unobtainable"
+        "tier": "obtainable"
     },
     "gholdengooxidized": {
         "num": 1000,
@@ -54699,7 +54699,7 @@ exports.BattlePokedex = {
         "weightkg": 30.0,
         "baseSpecies": "Gholdengo",
         "forme": "Oxidized",
-        "tier": "unobtainable"
+        "tier": "obtainable"
     },
     "wochien": {
         "num": 1001,

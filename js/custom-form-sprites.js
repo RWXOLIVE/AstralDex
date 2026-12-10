@@ -6,6 +6,7 @@
     flabebegreen: "flabebe-green",
     flabebepink: "flabebe-pink",
     flabebepurple: "flabebe-purple",
+    flabebeblack: "flabebe-black",
     floetteblack: "floette-black",
     floettegreen: "floette-green",
     floettepink: "floette-pink",
