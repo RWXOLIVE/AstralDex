@@ -182520,6 +182520,366 @@ exports.BattleLearnsets = {
             ]
         }
     },
+    "gholdengosilver": {
+        "learnset": {
+            "astonish": [
+                "L1"
+            ],
+            "payday": [
+                "L1"
+            ],
+            "confuseray": [
+                "L7"
+            ],
+            "nightshade": [
+                "L14",
+                "M"
+            ],
+            "makeitrain": [
+                "L21"
+            ],
+            "metalsound": [
+                "L28"
+            ],
+            "shadowball": [
+                "L35",
+                "M"
+            ],
+            "recover": [
+                "L42"
+            ],
+            "powergem": [
+                "L49",
+                "T"
+            ],
+            "flashcannon": [
+                "L56",
+                "M"
+            ],
+            "hex": [
+                "L63",
+                "T"
+            ],
+            "memento": [
+                "L70"
+            ],
+            "hyperbeam": [
+                "M"
+            ],
+            "gigaimpact": [
+                "M"
+            ],
+            "thunderbolt": [
+                "M"
+            ],
+            "return": [
+                "M"
+            ],
+            "psychic": [
+                "M"
+            ],
+            "steelbeam": [
+                "M"
+            ],
+            "facade": [
+                "M"
+            ],
+            "secretpower": [
+                "M"
+            ],
+            "thunderwave": [
+                "M"
+            ],
+            "focuspunch": [
+                "M"
+            ],
+            "frustration": [
+                "M"
+            ],
+            "thunder": [
+                "M"
+            ],
+            "heavyslam": [
+                "M"
+            ],
+            "surf": [
+                "M"
+            ],
+            "hiddenpower": [
+                "T"
+            ],
+            "naturalgift": [
+                "T"
+            ],
+            "ironhead": [
+                "T"
+            ],
+            "lowsweep": [
+                "T"
+            ],
+            "metronome": [
+                "T"
+            ],
+            "ominouswind": [
+                "T"
+            ],
+            "psyshock": [
+                "T"
+            ],
+            "shadowpunch": [
+                "T"
+            ],
+            "takedown": [
+                "T"
+            ],
+            "thief": [
+                "T"
+            ],
+            "thunderpunch": [
+                "T"
+            ]
+        }
+    },
+    "gholdengobronze": {
+        "learnset": {
+            "astonish": [
+                "L1"
+            ],
+            "payday": [
+                "L1"
+            ],
+            "confuseray": [
+                "L7"
+            ],
+            "nightshade": [
+                "L14",
+                "M"
+            ],
+            "makeitrain": [
+                "L21"
+            ],
+            "metalsound": [
+                "L28"
+            ],
+            "shadowball": [
+                "L35",
+                "M"
+            ],
+            "recover": [
+                "L42"
+            ],
+            "powergem": [
+                "L49",
+                "T"
+            ],
+            "flashcannon": [
+                "L56",
+                "M"
+            ],
+            "hex": [
+                "L63",
+                "T"
+            ],
+            "memento": [
+                "L70"
+            ],
+            "hyperbeam": [
+                "M"
+            ],
+            "gigaimpact": [
+                "M"
+            ],
+            "thunderbolt": [
+                "M"
+            ],
+            "return": [
+                "M"
+            ],
+            "psychic": [
+                "M"
+            ],
+            "steelbeam": [
+                "M"
+            ],
+            "facade": [
+                "M"
+            ],
+            "secretpower": [
+                "M"
+            ],
+            "thunderwave": [
+                "M"
+            ],
+            "focuspunch": [
+                "M"
+            ],
+            "frustration": [
+                "M"
+            ],
+            "thunder": [
+                "M"
+            ],
+            "heavyslam": [
+                "M"
+            ],
+            "surf": [
+                "M"
+            ],
+            "hiddenpower": [
+                "T"
+            ],
+            "naturalgift": [
+                "T"
+            ],
+            "ironhead": [
+                "T"
+            ],
+            "lowsweep": [
+                "T"
+            ],
+            "metronome": [
+                "T"
+            ],
+            "ominouswind": [
+                "T"
+            ],
+            "psyshock": [
+                "T"
+            ],
+            "shadowpunch": [
+                "T"
+            ],
+            "takedown": [
+                "T"
+            ],
+            "thief": [
+                "T"
+            ],
+            "thunderpunch": [
+                "T"
+            ]
+        }
+    },
+    "gholdengooxidized": {
+        "learnset": {
+            "astonish": [
+                "L1"
+            ],
+            "payday": [
+                "L1"
+            ],
+            "confuseray": [
+                "L7"
+            ],
+            "nightshade": [
+                "L14",
+                "M"
+            ],
+            "makeitrain": [
+                "L21"
+            ],
+            "metalsound": [
+                "L28"
+            ],
+            "shadowball": [
+                "L35",
+                "M"
+            ],
+            "recover": [
+                "L42"
+            ],
+            "powergem": [
+                "L49",
+                "T"
+            ],
+            "flashcannon": [
+                "L56",
+                "M"
+            ],
+            "hex": [
+                "L63",
+                "T"
+            ],
+            "memento": [
+                "L70"
+            ],
+            "hyperbeam": [
+                "M"
+            ],
+            "gigaimpact": [
+                "M"
+            ],
+            "thunderbolt": [
+                "M"
+            ],
+            "return": [
+                "M"
+            ],
+            "psychic": [
+                "M"
+            ],
+            "steelbeam": [
+                "M"
+            ],
+            "facade": [
+                "M"
+            ],
+            "secretpower": [
+                "M"
+            ],
+            "thunderwave": [
+                "M"
+            ],
+            "focuspunch": [
+                "M"
+            ],
+            "frustration": [
+                "M"
+            ],
+            "thunder": [
+                "M"
+            ],
+            "heavyslam": [
+                "M"
+            ],
+            "surf": [
+                "M"
+            ],
+            "hiddenpower": [
+                "T"
+            ],
+            "naturalgift": [
+                "T"
+            ],
+            "ironhead": [
+                "T"
+            ],
+            "lowsweep": [
+                "T"
+            ],
+            "metronome": [
+                "T"
+            ],
+            "ominouswind": [
+                "T"
+            ],
+            "psyshock": [
+                "T"
+            ],
+            "shadowpunch": [
+                "T"
+            ],
+            "takedown": [
+                "T"
+            ],
+            "thief": [
+                "T"
+            ],
+            "thunderpunch": [
+                "T"
+            ]
+        }
+    },
     "wochien": {
         "learnset": {
             "hyperbeam": [

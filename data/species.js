@@ -27805,7 +27805,7 @@ exports.BattlePokedex = {
         "weightkg": 240.0,
         "baseSpecies": "Darkrai",
         "forme": "Mega",
-        "tier": "obtainable"
+        "tier": "unobtainable"
     },
     "shaymin": {
         "num": 492,
@@ -37532,7 +37532,6 @@ exports.BattlePokedex = {
             "Floette-Blue",
             "Floette-White",
             "Floette-Eternal",
-            "Floette-Mega",
             "Floette-Pink",
             "Floette-Purple",
             "Floette-Green",
@@ -37543,7 +37542,6 @@ exports.BattlePokedex = {
             "Floette-Orange",
             "Floette-Blue",
             "Floette-White",
-            "Floette-Mega",
             "Floette-Pink",
             "Floette-Purple",
             "Floette-Green",
@@ -46189,7 +46187,7 @@ exports.BattlePokedex = {
         "perfectIVCount": 3,
         "baseSpecies": "Zeraora",
         "forme": "Mega",
-        "tier": "obtainable"
+        "tier": "unobtainable"
     },
     "meltan": {
         "num": 808,
@@ -54587,11 +54585,121 @@ exports.BattlePokedex = {
         "name": "Gholdengo",
         "heightm": 1.2,
         "weightkg": 30.0,
+        "formeOrder": [
+            "Gholdengo",
+            "Gholdengo-Silver",
+            "Gholdengo-Bronze",
+            "Gholdengo-Oxidized"
+        ],
+        "otherFormes": [
+            "Gholdengo-Silver",
+            "Gholdengo-Bronze",
+            "Gholdengo-Oxidized"
+        ],
         "prevo": "Gimmighoul",
         "evoItem": "Gimmighoul Coin",
         "evoType": "levelExtra",
         "evoCondition": "with 999 coins in the bag",
         "tier": "obtainable"
+    },
+    "gholdengosilver": {
+        "num": 1000,
+        "baseStats": {
+            "hp": 87,
+            "atk": 60,
+            "def": 95,
+            "spe": 84,
+            "spa": 133,
+            "spd": 91
+        },
+        "types": [
+            "Steel",
+            "Ghost"
+        ],
+        "evYields": {},
+        "items": {},
+        "eggGroups": [
+            "Undiscovered"
+        ],
+        "catchRate": 45,
+        "expYield": 275,
+        "gender": "N",
+        "abilities": {
+            "0": "Good as Gold"
+        },
+        "color": "Gray",
+        "name": "Gholdengo-Silver",
+        "heightm": 1.2,
+        "weightkg": 30.0,
+        "baseSpecies": "Gholdengo",
+        "forme": "Silver",
+        "tier": "unobtainable"
+    },
+    "gholdengobronze": {
+        "num": 1000,
+        "baseStats": {
+            "hp": 87,
+            "atk": 60,
+            "def": 95,
+            "spe": 84,
+            "spa": 133,
+            "spd": 91
+        },
+        "types": [
+            "Steel",
+            "Ghost"
+        ],
+        "evYields": {},
+        "items": {},
+        "eggGroups": [
+            "Undiscovered"
+        ],
+        "catchRate": 45,
+        "expYield": 275,
+        "gender": "N",
+        "abilities": {
+            "0": "Good as Gold"
+        },
+        "color": "Brown",
+        "name": "Gholdengo-Bronze",
+        "heightm": 1.2,
+        "weightkg": 30.0,
+        "baseSpecies": "Gholdengo",
+        "forme": "Bronze",
+        "tier": "unobtainable"
+    },
+    "gholdengooxidized": {
+        "num": 1000,
+        "baseStats": {
+            "hp": 87,
+            "atk": 60,
+            "def": 95,
+            "spe": 84,
+            "spa": 133,
+            "spd": 91
+        },
+        "types": [
+            "Steel",
+            "Ghost"
+        ],
+        "evYields": {},
+        "items": {},
+        "eggGroups": [
+            "Undiscovered"
+        ],
+        "catchRate": 45,
+        "expYield": 275,
+        "gender": "N",
+        "abilities": {
+            "0": "Good as Gold"
+        },
+        "color": "Green",
+        "name": "Gholdengo-Oxidized",
+        "heightm": 1.2,
+        "weightkg": 30.0,
+        "baseSpecies": "Gholdengo",
+        "forme": "Oxidized",
+        "tier": "unobtainable"
     },
     "wochien": {
         "num": 1001,
