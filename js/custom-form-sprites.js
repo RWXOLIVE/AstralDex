@@ -43,7 +43,7 @@
       var fainted = pokemon && pokemon.fainted ?
         ";opacity:.3;filter:grayscale(100%) brightness(.5)" : "";
       return "background:transparent url(/sprites/pokemonicons/" + spriteId +
-        ".png) no-repeat center center;image-rendering:pixelated" + fainted;
+        ".png?v=2) no-repeat center center;image-rendering:pixelated" + fainted;
     }
     return originalGetPokemonIcon.call(this, pokemon, facingLeft);
   };
