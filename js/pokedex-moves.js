@@ -36,6 +36,9 @@ var PokedexMovePanel = PokedexResultPanel.extend({
 		var move = Dex.moves.get(id);
 		this.id = id;
 		this.shortTitle = move.name;
+		this.handleEncounterMoveFilterUpdate = this.handleEncounterMoveFilterUpdate.bind(this);
+		this.handleDistributionScroll = this.handleScroll.bind(this);
+		$(document).on('encounterlist:move-filter-updated.' + this.cid + ' encounterlist:dupes-updated.' + this.cid, this.handleEncounterMoveFilterUpdate);
 
 		var buf = '<div class="pfx-body dexentry">';
 
@@ -444,9 +447,40 @@ var PokedexMovePanel = PokedexResultPanel.extend({
 
 		setTimeout(this.renderDistribution.bind(this));
 	},
+	remove: function() {
+		$(document).off('encounterlist:move-filter-updated.' + this.cid + ' encounterlist:dupes-updated.' + this.cid);
+		if (this.handleDistributionScroll) this.$el.off('scroll', this.handleDistributionScroll);
+		if (this.debouncedPurgeTimer) clearTimeout(this.debouncedPurgeTimer);
+		PokedexResultPanel.prototype.remove.apply(this, arguments);
+	},
+	handleEncounterMoveFilterUpdate: function() {
+		if (!this.$('.utilichart').length) return;
+		if (!PokedexEncounterMoveFilterStore.isEnabled() && this.results && this.results === this.allResults) return;
+		this.renderDistribution();
+	},
+	filterDistributionResults: function(results) {
+		if (!PokedexEncounterMoveFilterStore.isEnabled()) return this.results = results;
+		var caught = PokedexEncounterDupeStore.getCaughtSpeciesSet();
+		var filtered = [];
+		var heading = '';
+		for (var i = 0; i < results.length; i++) {
+			var row = results[i];
+			if (row.length === 1) {
+				heading = row;
+				continue;
+			}
+			if (!caught[row.substr(5)]) continue;
+			if (heading) {
+				filtered.push(heading);
+				heading = '';
+			}
+			filtered.push(row);
+		}
+		return this.results = filtered;
+	},
 	getDistribution: function() {
 		var moveid = this.id;
-		if (this.results) return this.results;
+		if (this.allResults) return this.filterDistributionResults(this.allResults);
 		var results = [];
 		for (var pokemonid in BattleLearnsets) {
 			if (!BattlePokedex[pokemonid] || !BattleLearnsets[pokemonid]) continue;
@@ -494,15 +528,25 @@ var PokedexMovePanel = PokedexResultPanel.extend({
 			}
 			last = results[i].charAt(0);
 		}
-		return this.results = results;
+		this.allResults = results;
+		return this.filterDistributionResults(results);
 	},
 	renderDistribution: function() {
 		var results = this.getDistribution();
 		this.$chart = this.$('.utilichart');
+		if (this.handleDistributionScroll) this.$el.off('scroll', this.handleDistributionScroll);
+		this.streamLoading = false;
+		if (!results.length) {
+			var emptyMessage = PokedexEncounterMoveFilterStore.isEnabled() ?
+				'No caught Pok&eacute;mon in the Encounter List can learn this move.' :
+				'No Pok&eacute;mon can learn this move.';
+			this.$chart.html('<li class="result"><em>' + emptyMessage + '</em></li>');
+			return;
+		}
 
 		if (results.length > 1600/33) {
 			this.streamLoading = true;
-			this.$el.on('scroll', this.handleScroll.bind(this));
+			this.$el.on('scroll', this.handleDistributionScroll);
 
 			var panelTop = this.$el.children().offset().top;
 			var panelHeight = this.$el.outerHeight();
@@ -641,4 +685,3 @@ var PokedexMovePanel = PokedexResultPanel.extend({
 		}
 	}
 });
-

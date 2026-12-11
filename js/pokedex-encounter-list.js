@@ -165,6 +165,15 @@ var PokedexEncounterDupeStore = window.PokedexEncounterDupeStore || (function ()
 		getSelections: function () {
 			return cloneSelections();
 		},
+		getCaughtSpeciesSet: function () {
+			var caught = {};
+			for (var locationId in state.selections) {
+				if (!state.selections.hasOwnProperty(locationId)) continue;
+				var speciesId = toSelectionId(state.selections[locationId]);
+				if (speciesId && !isEncounterSpecialSelection(speciesId)) caught[speciesId] = true;
+			}
+			return caught;
+		},
 		setSelections: function (selections) {
 			var normalized = normalizeSelectionsMap(selections);
 			if (areSelectionsEqual(state.selections, normalized)) return;
@@ -204,6 +213,24 @@ var PokedexEncounterDupeStore = window.PokedexEncounterDupeStore || (function ()
 				if (dupes.hasOwnProperty(speciesId)) count++;
 			}
 			return count;
+		}
+	};
+})();
+
+var PokedexEncounterMoveFilterStore = window.PokedexEncounterMoveFilterStore || (function () {
+	var STORAGE_KEY = 'porydex-moves-caught-only';
+	var enabled = false;
+	try {
+		enabled = localStorage.getItem(STORAGE_KEY) === 'true';
+	} catch (err) {}
+	return {
+		isEnabled: function () { return enabled; },
+		setEnabled: function (value) {
+			var next = !!value;
+			if (enabled === next) return;
+			enabled = next;
+			try { localStorage.setItem(STORAGE_KEY, String(enabled)); } catch (err) {}
+			$(document).trigger('encounterlist:move-filter-updated');
 		}
 	};
 })();
@@ -408,9 +435,11 @@ var PokedexEncounterListPanel = Panels.Panel.extend({
 		'change input.encounterlist-search': 'updateFilter',
 		'search input.encounterlist-search': 'updateFilter',
 		'change .encounterlist-catch': 'changeSelection',
+		'change input[name=encounter-moves-caught-only]': 'changeMovesCaughtOnly',
 		'change input[name=encounter-static-boost]': 'changeStaticBoost',
 		'change input[name=encounter-harvest-boost]': 'changeHarvestBoost',
 		'change input[name=encounter-magnet-pull-boost]': 'changeMagnetPullBoost',
+		'click button[name=sync-ae-lua-encounterlist]': 'syncAeLuaSelections',
 		'click button[name=import-ae-lua-encounterlist]': 'importAeLuaSelections',
 		'click button[name=reset-encounterlist]': 'resetSelections'
 	},
@@ -617,9 +646,14 @@ var PokedexEncounterListPanel = Panels.Panel.extend({
 		buf += '<a href="/" class="pfx-backbutton button" data-target="back"><i class="fa fa-chevron-left"></i> Pok&eacute;dex</a>';
 		buf += '<h1>Encounter List</h1>';
 		buf += '<p class="encounterlist-controls"><button class="button" name="reset-encounterlist">Reset</button> ';
-		buf += '<button class="button" name="import-ae-lua-encounterlist">' + Dex.escapeHTML(this.getAeLuaImportButtonLabel()) + '</button> ';
+		buf += '<button class="button" name="sync-ae-lua-encounterlist">' + Dex.escapeHTML(this.getAeLuaImportButtonLabel()) + '</button> ';
+		buf += '<button class="button" name="import-ae-lua-encounterlist">Import ae_lua file</button> ';
 		buf += '<span class="encounterlist-dupe-count">Dupes: 0</span>';
 		buf += '</p>';
+		buf += '<p class="encounterlist-sync-status" role="status" aria-live="polite" style="display:none"></p>';
+		buf += '<p class="encounterlist-move-filter"><label><input type="checkbox" name="encounter-moves-caught-only"' +
+			(PokedexEncounterMoveFilterStore.isEnabled() ? ' checked' : '') +
+			'> Show only caught Pok&eacute;mon on move pages</label></p>';
 		buf += '<div class="searchboxwrapper encounterlist-search-wrap"><input class="textbox searchbox encounterlist-search" type="search" name="encounterlist-q" value="' + Dex.escapeHTML(this.locationFilter || '') + '" autocomplete="off" placeholder="Filter by location or species" aria-label="Filter encounter list" /></div>';
 		buf += this.renderAbilityBoostControls();
 		buf += '<p class="encounterlist-note">Note: Verdanturf Town is a guaranteed double encounter.</p>';
@@ -749,6 +783,9 @@ var PokedexEncounterListPanel = Panels.Panel.extend({
 		PokedexEncounterDupeStore.setSelection(locationId, resolvedSelectionId);
 		$input.val(resolvedSelectionId || '');
 	},
+	changeMovesCaughtOnly: function (e) {
+		PokedexEncounterMoveFilterStore.setEnabled(!!$(e.currentTarget).prop('checked'));
+	},
 	changeStaticBoost: function (e) {
 		PokedexEncounterAbilityBoostStore.setStaticBoost(!!$(e.currentTarget).prop('checked'));
 	},
@@ -795,13 +832,17 @@ var PokedexEncounterListPanel = Panels.Panel.extend({
 		this.setAeLuaSyncStatus('', '');
 	},
 	getAeLuaImportButtonLabel: function () {
-		if (this.syncStatus && this.syncStatus.kind === 'success') return 'Imported! ae_lua';
-		if (this.syncStatus && this.syncStatus.kind === 'busy') return 'Importing...';
-		return 'Import ae_lua';
+		if (this.syncStatus && this.syncStatus.kind === 'success') return 'Synced! ae_lua';
+		if (this.syncStatus && this.syncStatus.kind === 'busy') return 'Syncing...';
+		return 'Sync ae_lua';
 	},
 	setAeLuaSyncStatus: function (message, kind) {
 		this.syncStatus = {message: String(message || ''), kind: kind || ''};
-		var $button = this.$('button[name=import-ae-lua-encounterlist]');
+		this.$('.encounterlist-sync-status').text(this.syncStatus.message)
+			.toggleClass('encounterlist-sync-status-success', this.syncStatus.kind === 'success')
+			.toggleClass('encounterlist-sync-status-error', this.syncStatus.kind === 'error')
+			.toggle(!!this.syncStatus.message);
+		var $button = this.$('button[name=sync-ae-lua-encounterlist]');
 		if ($button.length) {
 			$button.text(this.getAeLuaImportButtonLabel());
 			$button.prop('disabled', this.syncStatus.kind === 'busy');
@@ -811,6 +852,36 @@ var PokedexEncounterListPanel = Panels.Panel.extend({
 				$button.removeAttr('title');
 			}
 		}
+	},
+	syncAeLuaSelections: function (e) {
+		e.preventDefault();
+		e.stopPropagation();
+		if (this.aeLuaSyncBusy) return;
+		var self = this;
+		this.aeLuaSyncBusy = true;
+		this.setAeLuaSyncStatus('Connecting to ae_lua...', 'busy');
+		fetch('http://127.0.0.1:31124/update', {cache: 'no-store'}).then(function (response) {
+			if (!response.ok) throw new Error('ae_lua returned HTTP ' + response.status);
+			return response.json();
+		}).then(function (snapshot) {
+			if (!snapshot || snapshot.game !== 'Astral Emerald' || snapshot.protocol !== 1 || !Array.isArray(snapshot.party) || !Array.isArray(snapshot.boxes)) {
+				throw new Error('Unexpected ae_lua sync data');
+			}
+			if (!snapshot.metLocationSupported) throw new Error('Met Location needs the updated sync ROM and ae_lua package');
+			var storage = [];
+			for (var i = 0; i < snapshot.boxes.length; i++) {
+				if (snapshot.boxes[i] && snapshot.boxes[i].pokemon) storage.push(snapshot.boxes[i].pokemon);
+			}
+			self.applyAeLuaSyncPayload({pokemon: {party: snapshot.party, storage: storage}}, 'live');
+			if (!snapshot.pcComplete) {
+				var progress = Number(snapshot.pcScanned) || 0;
+				self.setAeLuaSyncStatus('PC scan ' + progress + '/420; sync again when complete', '');
+			}
+		}).catch(function (error) {
+			self.setAeLuaSyncStatus(error && error.message || 'Could not connect to ae_lua', 'error');
+		}).then(function () {
+			self.aeLuaSyncBusy = false;
+		});
 	},
 	restoreAeLuaSyncFlag: function (previousValue) {
 		if (previousValue === undefined) {
@@ -913,8 +984,8 @@ var PokedexEncounterListPanel = Panels.Panel.extend({
 		if (pokemon && pokemon.storage) mons = mons.concat(pokemon.storage);
 		for (var i = 0; i < mons.length; i++) {
 			var mon = mons[i] || {};
-			var speciesId = toID(mon.astralDexSpeciesId || mon.encounterSpeciesId || mon.species || '');
-			var locationId = this.resolveAeLuaMetLocation(mon.metLocation, mon.metLocationName);
+			var speciesId = toID(mon.astralDexSpeciesId || mon.encounterSpeciesId || mon.speciesKey || mon.species || '');
+			var locationId = this.resolveAeLuaMetLocation(mon.metLocation, mon.metLocationName, speciesId);
 			var location = this.locationsById[locationId];
 			speciesId = this.resolveAeLuaSpeciesForLocation(speciesId, location);
 			if (!location || !speciesId) continue;
@@ -933,7 +1004,7 @@ var PokedexEncounterListPanel = Panels.Panel.extend({
 		}
 		return '';
 	},
-	resolveAeLuaMetLocation: function (metLocation, metLocationName) {
+	resolveAeLuaMetLocation: function (metLocation, metLocationName, speciesId) {
 		var byId = {
 			0: 'littleroottown', 1: 'oldaletown', 2: 'dewfordtown', 3: 'lavaridgetown',
 			4: 'fallarbortown', 5: 'verdanturftown', 6: 'pacifidlogtown', 7: 'petalburgcity',
@@ -945,14 +1016,37 @@ var PokedexEncounterListPanel = Panels.Panel.extend({
 			31: 'route116', 32: 'route117', 33: 'route118', 34: 'route119', 35: 'route120',
 			36: 'route121', 37: 'route122', 38: 'route123', 39: 'route124', 40: 'route125',
 			41: 'route126', 42: 'route127', 43: 'route128', 44: 'route129', 45: 'route130',
-			46: 'route131', 47: 'route132', 48: 'route133', 49: 'route134', 255: 'starterlocation'
+			46: 'route131', 47: 'route132', 48: 'route133', 49: 'route134',
+			50: 'underwaterroute124', 51: 'underwaterroute126',
+			255: 'starterlocation'
 		};
-		var numericId = Number(metLocation);
-		var candidate = byId[numericId];
-		if (candidate && this.locationsById[candidate]) return candidate;
+		var numericId = metLocation === '' || metLocation === null || metLocation === undefined ? NaN : Number(metLocation);
+		if (numericId === 223 || numericId === 253 || numericId === 254) return '';
+		var candidates = [];
+		var seen = {};
+		var self = this;
+		var add = function (locationId) {
+			locationId = toID(locationId || '');
+			if (self.locationsById[locationId] && !seen[locationId]) {
+				seen[locationId] = true;
+				candidates.push(locationId);
+			}
+		};
+		add(byId[numericId]);
 		var nameId = toID(metLocationName || '');
 		if (nameId === 'fatefulencounter') nameId = 'starterlocation';
-		if (nameId && this.locationsById[nameId]) return nameId;
+		add(nameId);
+		var grouped = this.locationsByMetGroupId[nameId] || [];
+		for (var i = 0; i < grouped.length; i++) add(grouped[i]);
+		if (!candidates.length && nameId) {
+			for (var j = 0; j < this.locations.length; j++) {
+				var location = this.locations[j];
+				if (toID(location.name).indexOf(nameId) === 0) add(location.id);
+			}
+		}
+		for (var k = 0; k < candidates.length; k++) {
+			if (this.resolveAeLuaSpeciesForLocation(speciesId, this.locationsById[candidates[k]])) return candidates[k];
+		}
 		return '';
 	},
 	areAeLuaSelectionMapsEqual: function (a, b) {
@@ -996,7 +1090,7 @@ var PokedexEncounterListPanel = Panels.Panel.extend({
 			appliedCount++;
 		}
 		if (!appliedCount) {
-			if (!options.silentNoChange) this.setAeLuaSyncStatus('Import ae_lua', '');
+			if (!options.silentNoChange) this.setAeLuaSyncStatus('No matching encounters found in ae_lua', 'error');
 			return;
 		}
 		var normalizedSelections = this.normalizeSelectionsForSharedMetLocations(mergedSelections);

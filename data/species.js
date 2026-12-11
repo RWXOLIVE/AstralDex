@@ -275,7 +275,7 @@ exports.BattlePokedex = {
             "atk": 90,
             "def": 72,
             "spe": 100,
-            "spa": 116,
+            "spa": 114,
             "spd": 81
         },
         "types": [
@@ -320,9 +320,9 @@ exports.BattlePokedex = {
         "baseStatsDelta": {
             "atk": 6,
             "def": -6,
-            "spa": 7,
+            "spa": 5,
             "spd": -4,
-            "total": 3
+            "total": 1
         }
     },
     "charizardmegax": {
@@ -2363,10 +2363,12 @@ exports.BattlePokedex = {
         "weightkg": 12.0,
         "formeOrder": [
             "Sandshrew",
-            "Sandshrew-Alola"
+            "Sandshrew-Alola",
+            "Sandshrew-Alola-Black-Ice"
         ],
         "otherFormes": [
-            "Sandshrew-Alola"
+            "Sandshrew-Alola",
+            "Sandshrew-Alola-Black-Ice"
         ],
         "evos": [
             "Sandslash"
@@ -2409,10 +2411,12 @@ exports.BattlePokedex = {
         "weightkg": 29.5,
         "formeOrder": [
             "Sandslash",
-            "Sandslash-Alola"
+            "Sandslash-Alola",
+            "Sandslash-Alola-Black-Ice"
         ],
         "otherFormes": [
-            "Sandslash-Alola"
+            "Sandslash-Alola",
+            "Sandslash-Alola-Black-Ice"
         ],
         "prevo": "Sandshrew",
         "evoLevel": 22,
@@ -2469,6 +2473,47 @@ exports.BattlePokedex = {
         ],
         "tier": "obtainable"
     },
+    "sandshrewalolablackice": {
+        "num": 27,
+        "baseStats": {
+            "hp": 50,
+            "atk": 75,
+            "def": 90,
+            "spe": 40,
+            "spa": 10,
+            "spd": 35
+        },
+        "types": [
+            "Ice",
+            "Steel"
+        ],
+        "evYields": {},
+        "items": {},
+        "eggGroups": [
+            "Field"
+        ],
+        "catchRate": 255,
+        "expYield": 60,
+        "genderRatio": {
+            "M": 0.5,
+            "F": 0.5
+        },
+        "abilities": {
+            "0": "Sturdy",
+            "1": "Slush Rush",
+            "H": "Snow Cloak"
+        },
+        "color": "Blue",
+        "name": "Sandshrew-Alola-Black-Ice",
+        "heightm": 0.7,
+        "weightkg": 40.0,
+        "baseSpecies": "Sandshrew",
+        "forme": "Alola-Black-Ice",
+        "evos": [
+            "Sandslash-Alola-Black-Ice"
+        ],
+        "tier": "unobtainable"
+    },
     "sandslashalola": {
         "num": 28,
         "baseStats": {
@@ -2519,6 +2564,49 @@ exports.BattlePokedex = {
             "spe": 10,
             "total": 40
         }
+    },
+    "sandslashalolablackice": {
+        "num": 28,
+        "baseStats": {
+            "hp": 75,
+            "atk": 105,
+            "def": 125,
+            "spe": 75,
+            "spa": 35,
+            "spd": 75
+        },
+        "types": [
+            "Ice",
+            "Steel"
+        ],
+        "evYields": {},
+        "items": {
+            "R": "Grip Claw"
+        },
+        "eggGroups": [
+            "Field"
+        ],
+        "catchRate": 90,
+        "genderRatio": {
+            "M": 0.5,
+            "F": 0.5
+        },
+        "abilities": {
+            "0": "Sturdy",
+            "1": "Slush Rush",
+            "H": "Snow Cloak"
+        },
+        "color": "Blue",
+        "name": "Sandslash-Alola-Black-Ice",
+        "heightm": 1.2,
+        "weightkg": 55.0,
+        "baseSpecies": "Sandslash",
+        "forme": "Alola-Black-Ice",
+        "prevo": "Sandshrew-Alola-Black-Ice",
+        "evoItem": "Ice Stone",
+        "evoType": "useItem",
+        "evoCondition": "",
+        "tier": "unobtainable"
     },
     "nidoranf": {
         "num": 29,
@@ -3962,11 +4050,13 @@ exports.BattlePokedex = {
         "formeOrder": [
             "Meowth",
             "Meowth-Alola",
-            "Meowth-Galar"
+            "Meowth-Galar",
+            "Meowth-Galar-Rose-Gold"
         ],
         "otherFormes": [
             "Meowth-Alola",
-            "Meowth-Galar"
+            "Meowth-Galar",
+            "Meowth-Galar-Rose-Gold"
         ],
         "evos": [
             "Persian"
@@ -4149,6 +4239,46 @@ exports.BattlePokedex = {
         ],
         "tier": "obtainable"
     },
+    "meowthgalarrosegold": {
+        "num": 52,
+        "baseStats": {
+            "hp": 50,
+            "atk": 65,
+            "def": 55,
+            "spe": 40,
+            "spa": 40,
+            "spd": 40
+        },
+        "types": [
+            "Steel"
+        ],
+        "evYields": {},
+        "items": {},
+        "eggGroups": [
+            "Field"
+        ],
+        "catchRate": 255,
+        "expYield": 58,
+        "genderRatio": {
+            "M": 0.5,
+            "F": 0.5
+        },
+        "abilities": {
+            "0": "Battle Armor",
+            "1": "Tough Claws",
+            "H": "Unnerve"
+        },
+        "color": "Brown",
+        "name": "Meowth-Galar-Rose-Gold",
+        "heightm": 0.4,
+        "weightkg": 7.5,
+        "baseSpecies": "Meowth",
+        "forme": "Galar-Rose-Gold",
+        "evos": [
+            "Perrserker-Rose-Gold"
+        ],
+        "tier": "unobtainable"
+    },
     "perrserker": {
         "num": 863,
         "baseStats": {
@@ -4182,11 +4312,59 @@ exports.BattlePokedex = {
         "name": "Perrserker",
         "heightm": 0.8,
         "weightkg": 28.0,
+        "formeOrder": [
+            "Perrserker",
+            "Perrserker-Rose-Gold"
+        ],
+        "otherFormes": [
+            "Perrserker-Rose-Gold"
+        ],
         "prevo": "Meowth-Galar",
         "evoLevel": 21,
         "evoType": "level",
         "evoCondition": "",
         "tier": "obtainable"
+    },
+    "perrserkerrosegold": {
+        "num": 863,
+        "baseStats": {
+            "hp": 70,
+            "atk": 110,
+            "def": 100,
+            "spe": 50,
+            "spa": 50,
+            "spd": 60
+        },
+        "types": [
+            "Steel"
+        ],
+        "evYields": {},
+        "items": {},
+        "eggGroups": [
+            "Field"
+        ],
+        "catchRate": 90,
+        "expYield": 154,
+        "genderRatio": {
+            "M": 0.5,
+            "F": 0.5
+        },
+        "abilities": {
+            "0": "Battle Armor",
+            "1": "Tough Claws",
+            "H": "Steely Spirit"
+        },
+        "color": "Brown",
+        "name": "Perrserker-Rose-Gold",
+        "heightm": 0.8,
+        "weightkg": 28.0,
+        "baseSpecies": "Perrserker",
+        "forme": "Rose-Gold",
+        "prevo": "Meowth-Galar-Rose-Gold",
+        "evoLevel": 21,
+        "evoType": "level",
+        "evoCondition": "",
+        "tier": "unobtainable"
     },
     "psyduck": {
         "num": 54,
@@ -40403,11 +40581,60 @@ exports.BattlePokedex = {
         "name": "Bergmite",
         "heightm": 1.0,
         "weightkg": 99.5,
+        "formeOrder": [
+            "Bergmite",
+            "Bergmite-Black-Ice"
+        ],
+        "otherFormes": [
+            "Bergmite-Black-Ice"
+        ],
         "evos": [
             "Avalugg",
             "Avalugg-Hisui"
         ],
         "tier": "obtainable"
+    },
+    "bergmiteblackice": {
+        "num": 712,
+        "baseStats": {
+            "hp": 55,
+            "atk": 69,
+            "def": 85,
+            "spe": 28,
+            "spa": 32,
+            "spd": 35
+        },
+        "types": [
+            "Ice"
+        ],
+        "evYields": {},
+        "items": {},
+        "eggGroups": [
+            "Monster",
+            "Mineral"
+        ],
+        "catchRate": 190,
+        "expYield": 61,
+        "genderRatio": {
+            "M": 0.5,
+            "F": 0.5
+        },
+        "abilities": {
+            "0": "Solid Rock",
+            "1": "Ice Body",
+            "H": "Sturdy"
+        },
+        "color": "Blue",
+        "name": "Bergmite-Black-Ice",
+        "heightm": 1.0,
+        "weightkg": 99.5,
+        "baseSpecies": "Bergmite",
+        "forme": "Black-Ice",
+        "evos": [
+            "Avalugg-Black-Ice",
+            "Avalugg-Hisui-Black-Ice"
+        ],
+        "tier": "unobtainable"
     },
     "avalugg": {
         "num": 713,
@@ -40445,16 +40672,62 @@ exports.BattlePokedex = {
         "weightkg": 505.0,
         "formeOrder": [
             "Avalugg",
-            "Avalugg-Hisui"
+            "Avalugg-Black-Ice",
+            "Avalugg-Hisui",
+            "Avalugg-Hisui-Black-Ice"
         ],
         "otherFormes": [
-            "Avalugg-Hisui"
+            "Avalugg-Black-Ice",
+            "Avalugg-Hisui",
+            "Avalugg-Hisui-Black-Ice"
         ],
         "prevo": "Bergmite",
         "evoItem": "Ice Stone",
         "evoType": "useItem",
         "evoCondition": "",
         "tier": "obtainable"
+    },
+    "avaluggblackice": {
+        "num": 713,
+        "baseStats": {
+            "hp": 95,
+            "atk": 117,
+            "def": 184,
+            "spe": 28,
+            "spa": 44,
+            "spd": 46
+        },
+        "types": [
+            "Ice"
+        ],
+        "evYields": {},
+        "items": {},
+        "eggGroups": [
+            "Monster",
+            "Mineral"
+        ],
+        "catchRate": 55,
+        "expYield": 180,
+        "genderRatio": {
+            "M": 0.5,
+            "F": 0.5
+        },
+        "abilities": {
+            "0": "Clear Body",
+            "1": "Ice Body",
+            "H": "Sturdy"
+        },
+        "color": "Blue",
+        "name": "Avalugg-Black-Ice",
+        "heightm": 2.0,
+        "weightkg": 505.0,
+        "baseSpecies": "Avalugg",
+        "forme": "Black-Ice",
+        "prevo": "Bergmite-Black-Ice",
+        "evoItem": "Ice Stone",
+        "evoType": "useItem",
+        "evoCondition": "",
+        "tier": "unobtainable"
     },
     "avalugghisui": {
         "num": 713,
@@ -40498,6 +40771,49 @@ exports.BattlePokedex = {
         "evoType": "levelMove",
         "evoCondition": "",
         "tier": "obtainable"
+    },
+    "avalugghisuiblackice": {
+        "num": 713,
+        "baseStats": {
+            "hp": 95,
+            "atk": 127,
+            "def": 184,
+            "spe": 38,
+            "spa": 34,
+            "spd": 36
+        },
+        "types": [
+            "Ice",
+            "Rock"
+        ],
+        "evYields": {},
+        "items": {},
+        "eggGroups": [
+            "Monster",
+            "Mineral"
+        ],
+        "catchRate": 55,
+        "expYield": 180,
+        "genderRatio": {
+            "M": 0.5,
+            "F": 0.5
+        },
+        "abilities": {
+            "0": "Solid Rock",
+            "1": "Strong Jaw",
+            "H": "Sturdy"
+        },
+        "color": "Blue",
+        "name": "Avalugg-Hisui-Black-Ice",
+        "heightm": 1.4,
+        "weightkg": 262.4,
+        "baseSpecies": "Avalugg",
+        "forme": "Hisui-Black-Ice",
+        "prevo": "Bergmite-Black-Ice",
+        "evoMove": "Ancient Power",
+        "evoType": "levelMove",
+        "evoCondition": "",
+        "tier": "unobtainable"
     },
     "noibat": {
         "num": 714,

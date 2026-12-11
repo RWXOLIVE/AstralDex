@@ -28,6 +28,13 @@
     gholdengosilver: "gholdengo-silver",
     gholdengobronze: "gholdengo-bronze",
     gholdengooxidized: "gholdengo-oxidized",
+    bergmiteblackice: "bergmite-black-ice",
+    avaluggblackice: "avalugg-black-ice",
+    avalugghisuiblackice: "avalugg-hisui-black-ice",
+    sandshrewalolablackice: "sandshrew-alola-black-ice",
+    sandslashalolablackice: "sandslash-alola-black-ice",
+    meowthgalarrosegold: "meowth-galar-rose-gold",
+    perrserkerrosegold: "perrserker-rose-gold",
   };
 
   window.astralCustomFormSpriteId = function (pokemon) {

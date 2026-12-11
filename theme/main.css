@@ -1009,6 +1009,18 @@ a.subtle:hover {
   padding: 0 10px 10px 10px;
 }
 
+.encounterlist-move-filter {
+  margin: 0 10px 10px 10px;
+  font-size: 10pt;
+}
+
+.encounterlist-move-filter label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+}
+
 .encounterlist-search-wrap {
   max-width: 560px;
   margin: 0 auto 10px auto;
