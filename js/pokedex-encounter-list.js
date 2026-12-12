@@ -646,7 +646,7 @@ var PokedexEncounterListPanel = Panels.Panel.extend({
 		buf += '<h1>Encounter List</h1>';
 		buf += '<p class="encounterlist-controls"><button class="button" name="reset-encounterlist">Reset</button> ';
 		buf += '<button class="button" name="sync-ae-lua-encounterlist" title="Select an exported ae_lua.lua file after running export() in mGBA">' + Dex.escapeHTML(this.getAeLuaImportButtonLabel()) + '</button> ';
-		buf += '<input type="file" name="ae-lua-encounter-file" accept=".lua,text/plain" style="display:none" aria-label="Select exported ae_lua.lua" />';
+		buf += '<input type="file" name="ae-lua-encounter-file" accept=".lua,text/plain" style="display:none" aria-label="Select astraldex_pokemon.lua" />';
 		buf += '<span class="encounterlist-dupe-count">Dupes: 0</span>';
 		buf += '</p>';
 		buf += '<p class="encounterlist-sync-status" role="status" aria-live="polite" style="display:none"></p>';
@@ -876,7 +876,7 @@ var PokedexEncounterListPanel = Panels.Panel.extend({
 			self.aeLuaSyncBusy = false;
 			var payload = self.parseAeLuaFile(String(reader.result || ''));
 			if (!payload) {
-				self.setAeLuaSyncStatus('Select an exported ae_lua.lua containing AE_LUA_FRAG_EXPORT_JSON', 'error');
+				self.setAeLuaSyncStatus('Select AE_Lua/astraldex_pokemon.lua after running export() in mGBA', 'error');
 				return;
 			}
 			self.applyAeLuaSyncPayload(payload, 'file');
@@ -888,14 +888,15 @@ var PokedexEncounterListPanel = Panels.Panel.extend({
 		reader.readAsText(file);
 	},
 	parseAeLuaFile: function (text) {
-		var marker = /AE_LUA_FRAG_EXPORT_JSON\s*=\s*\[(=*)\[([\s\S]*?)\]\1\]/g;
+		var marker = /AE_LUA_POKEMON_EXPORT_JSON\s*=\s*\[(=*)\[([\s\S]*?)\]\1\]/g;
 		var match;
 		var jsonText = '';
 		while ((match = marker.exec(text))) jsonText = match[2];
 		if (!jsonText) return null;
 		try {
 			var payload = JSON.parse(jsonText);
-			return payload && typeof payload === 'object' ? payload : null;
+			return payload && payload.pokemon && Array.isArray(payload.pokemon.party)
+				&& Array.isArray(payload.pokemon.storage) ? payload : null;
 		} catch (err) {
 			return null;
 		}
