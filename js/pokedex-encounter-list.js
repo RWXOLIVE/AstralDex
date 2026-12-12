@@ -439,14 +439,13 @@ var PokedexEncounterListPanel = Panels.Panel.extend({
 		'change input[name=encounter-static-boost]': 'changeStaticBoost',
 		'change input[name=encounter-harvest-boost]': 'changeHarvestBoost',
 		'change input[name=encounter-magnet-pull-boost]': 'changeMagnetPullBoost',
-		'click button[name=sync-ae-lua-encounterlist]': 'syncAeLuaSelections',
-		'click button[name=import-ae-lua-encounterlist]': 'importAeLuaSelections',
+		'click button[name=sync-ae-lua-encounterlist]': 'importAeLuaSelections',
+		'change input[name=ae-lua-encounter-file]': 'readAeLuaSelectedFile',
 		'click button[name=reset-encounterlist]': 'resetSelections'
 	},
 	initialize: function () {
 		this.locationFilter = '';
 		this.syncStatus = null;
-		this.aeLuaSyncPath = '/js/data/ae_lua_astraldex_import.js';
 		this.aeLuaSyncBusy = false;
 		this.locations = this.buildLocations();
 		this.locationsById = {};
@@ -646,8 +645,8 @@ var PokedexEncounterListPanel = Panels.Panel.extend({
 		buf += '<a href="/" class="pfx-backbutton button" data-target="back"><i class="fa fa-chevron-left"></i> Pok&eacute;dex</a>';
 		buf += '<h1>Encounter List</h1>';
 		buf += '<p class="encounterlist-controls"><button class="button" name="reset-encounterlist">Reset</button> ';
-		buf += '<button class="button" name="sync-ae-lua-encounterlist">' + Dex.escapeHTML(this.getAeLuaImportButtonLabel()) + '</button> ';
-		buf += '<button class="button" name="import-ae-lua-encounterlist">Import ae_lua file</button> ';
+		buf += '<button class="button" name="sync-ae-lua-encounterlist" title="Select an exported ae_lua.lua file after running export() in mGBA">' + Dex.escapeHTML(this.getAeLuaImportButtonLabel()) + '</button> ';
+		buf += '<input type="file" name="ae-lua-encounter-file" accept=".lua,text/plain" style="display:none" aria-label="Select exported ae_lua.lua" />';
 		buf += '<span class="encounterlist-dupe-count">Dupes: 0</span>';
 		buf += '</p>';
 		buf += '<p class="encounterlist-sync-status" role="status" aria-live="polite" style="display:none"></p>';
@@ -853,104 +852,40 @@ var PokedexEncounterListPanel = Panels.Panel.extend({
 			}
 		}
 	},
-	syncAeLuaSelections: function (e) {
-		e.preventDefault();
-		e.stopPropagation();
-		if (this.aeLuaSyncBusy) return;
-		var self = this;
-		this.aeLuaSyncBusy = true;
-		this.setAeLuaSyncStatus('Connecting to ae_lua...', 'busy');
-		fetch('http://127.0.0.1:31124/update', {cache: 'no-store'}).then(function (response) {
-			if (!response.ok) throw new Error('ae_lua returned HTTP ' + response.status);
-			return response.json();
-		}).then(function (snapshot) {
-			if (!snapshot || snapshot.game !== 'Astral Emerald' || snapshot.protocol !== 1 || !Array.isArray(snapshot.party) || !Array.isArray(snapshot.boxes)) {
-				throw new Error('Unexpected ae_lua sync data');
-			}
-			if (!snapshot.metLocationSupported) throw new Error('Met Location needs the updated sync ROM and ae_lua package');
-			var storage = [];
-			for (var i = 0; i < snapshot.boxes.length; i++) {
-				if (snapshot.boxes[i] && snapshot.boxes[i].pokemon) storage.push(snapshot.boxes[i].pokemon);
-			}
-			self.applyAeLuaSyncPayload({pokemon: {party: snapshot.party, storage: storage}}, 'live');
-			if (!snapshot.pcComplete) {
-				var progress = Number(snapshot.pcScanned) || 0;
-				self.setAeLuaSyncStatus('PC scan ' + progress + '/420; sync again when complete', '');
-			}
-		}).catch(function (error) {
-			self.setAeLuaSyncStatus(error && error.message || 'Could not connect to ae_lua', 'error');
-		}).then(function () {
-			self.aeLuaSyncBusy = false;
-		});
-	},
-	restoreAeLuaSyncFlag: function (previousValue) {
-		if (previousValue === undefined) {
-			try {
-				delete window.AE_LUA_ASTRALDEX_SKIP_AUTO_IMPORT;
-			} catch (err) {
-				window.AE_LUA_ASTRALDEX_SKIP_AUTO_IMPORT = undefined;
-			}
-		} else {
-			window.AE_LUA_ASTRALDEX_SKIP_AUTO_IMPORT = previousValue;
-		}
-	},
-	loadAeLuaSyncPayload: function (manual) {
-		var self = this;
-		if (this.aeLuaSyncBusy) return;
-		this.aeLuaSyncBusy = true;
-		if (manual) this.setAeLuaSyncStatus('Importing ae_lua...', 'busy');
-		var previousSkipFlag = window.AE_LUA_ASTRALDEX_SKIP_AUTO_IMPORT;
-		window.AE_LUA_ASTRALDEX_SKIP_AUTO_IMPORT = true;
-		window.AE_LUA_FRAG_EXPORT = null;
-		window.AE_LUA_ASTRALDEX_EXPORT = null;
-		var script = document.createElement('script');
-		script.async = true;
-		script.onload = function () {
-			self.restoreAeLuaSyncFlag(previousSkipFlag);
-			self.aeLuaSyncBusy = false;
-			if (script.parentNode) script.parentNode.removeChild(script);
-			var payload = self.getLoadedAeLuaPayload();
-			if (payload) {
-				self.applyAeLuaSyncPayload(payload, manual ? 'button' : 'auto', {silentNoChange: !manual});
-			} else if (manual) {
-				self.setAeLuaSyncStatus('Import ae_lua', '');
-			}
-		};
-		script.onerror = function () {
-			self.restoreAeLuaSyncFlag(previousSkipFlag);
-			self.aeLuaSyncBusy = false;
-			if (script.parentNode) script.parentNode.removeChild(script);
-			if (manual) self.setAeLuaSyncStatus('Import ae_lua', '');
-		};
-		script.src = this.aeLuaSyncPath + '?ae_lua_sync=' + Date.now();
-		(document.head || document.documentElement).appendChild(script);
-	},
 	importAeLuaSelections: function (e) {
 		e.preventDefault();
 		e.stopPropagation();
-		var self = this;
-		var input = document.createElement('input');
-		input.type = 'file';
-		input.accept = '.lua,text/plain';
-		input.onchange = function () {
-			var file = input.files && input.files[0];
-			if (!file) return;
-			self.setAeLuaSyncStatus('Importing ae_lua...', 'busy');
-			var reader = new FileReader();
-			reader.onload = function () {
-				var payload = self.parseAeLuaFile(String(reader.result || ''));
-				if (!payload) {
-					self.setAeLuaSyncStatus('No valid AE_LUA_FRAG_EXPORT_JSON found', '');
-					return;
-				}
-				self.applyAeLuaSyncPayload(payload, 'file');
-			};
-			reader.onerror = function () {
-				self.setAeLuaSyncStatus('Could not read ae_lua file', '');
-			};
-			reader.readAsText(file);
-		};
+		if (this.aeLuaSyncBusy) return;
+		var input = this.$('input[name=ae-lua-encounter-file]')[0];
+		if (!input) {
+			this.setAeLuaSyncStatus('Could not open the ae_lua file picker', 'error');
+			return;
+		}
+		input.value = '';
 		input.click();
+	},
+	readAeLuaSelectedFile: function (e) {
+		var self = this;
+		var input = e.currentTarget;
+		var file = input.files && input.files[0];
+		if (!file) return;
+		this.aeLuaSyncBusy = true;
+		this.setAeLuaSyncStatus('Importing ae_lua...', 'busy');
+		var reader = new FileReader();
+		reader.onload = function () {
+			self.aeLuaSyncBusy = false;
+			var payload = self.parseAeLuaFile(String(reader.result || ''));
+			if (!payload) {
+				self.setAeLuaSyncStatus('Select an exported ae_lua.lua containing AE_LUA_FRAG_EXPORT_JSON', 'error');
+				return;
+			}
+			self.applyAeLuaSyncPayload(payload, 'file');
+		};
+		reader.onerror = function () {
+			self.aeLuaSyncBusy = false;
+			self.setAeLuaSyncStatus('Could not read ae_lua file', 'error');
+		};
+		reader.readAsText(file);
 	},
 	parseAeLuaFile: function (text) {
 		var marker = /AE_LUA_FRAG_EXPORT_JSON\s*=\s*\[(=*)\[([\s\S]*?)\]\1\]/g;
@@ -965,17 +900,21 @@ var PokedexEncounterListPanel = Panels.Panel.extend({
 			return null;
 		}
 	},
-	getLoadedAeLuaPayload: function () {
-		if (window.AE_LUA_FRAG_EXPORT && typeof window.AE_LUA_FRAG_EXPORT === 'object') return window.AE_LUA_FRAG_EXPORT;
-		if (window.AE_LUA_ASTRALDEX_EXPORT && typeof window.AE_LUA_ASTRALDEX_EXPORT === 'object') return {astralDex: window.AE_LUA_ASTRALDEX_EXPORT};
-		return null;
-	},
 	getAeLuaEncounterSelections: function (payload) {
 		var source = payload && typeof payload === 'object' ? payload : {};
+		var fromMetLocations = this.buildAeLuaEncounterSelections(source.pokemon);
 		var astralDex = source.astralDex && typeof source.astralDex === 'object' ? source.astralDex : source;
 		var selections = astralDex.encounterSelections || astralDex.selections;
-		if (selections && typeof selections === 'object') return selections;
-		return this.buildAeLuaEncounterSelections(source.pokemon);
+		var merged = {};
+		if (selections && typeof selections === 'object') {
+			for (var locationId in selections) {
+				if (selections.hasOwnProperty(locationId)) merged[locationId] = selections[locationId];
+			}
+		}
+		for (var metLocationId in fromMetLocations) {
+			if (fromMetLocations.hasOwnProperty(metLocationId)) merged[metLocationId] = fromMetLocations[metLocationId];
+		}
+		return merged;
 	},
 	buildAeLuaEncounterSelections: function (pokemon) {
 		var selections = {};
